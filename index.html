@@ -325,6 +325,33 @@ footer .heart{color:var(--green)}
         <p><b>Real-world use:</b> hardening enterprise identity systems and detecting the attacks that target them.</p>
         <p class="links"><a href="https://github.com/ahmedieeeeee/ad-attack-defence-lab" target="_blank" rel="noopener">github.com/ahmedieeeeee/ad-attack-defence-lab ↗</a></p>
       </article>
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🛡️</span><span class="lang">KQL · Microsoft Sentinel</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/azure-sentinel-detection-lab" target="_blank" rel="noopener">Azure Sentinel Detection Lab</a></h3>
+        <p><b>What it does:</b> 4 KQL detections for brute force, impossible travel, MFA fatigue, and token theft, mapped to MITRE ATT&amp;CK, with a sign-in log simulator planting each attack.</p>
+        <p><b>What I learned:</b> good detections need tuning notes and false-positive thinking, not just queries; identity logs tell the story of most intrusions.</p>
+        <p><b>Real-world use:</b> the exact detection-engineering work SOC teams do in Microsoft Sentinel.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/azure-sentinel-detection-lab" target="_blank" rel="noopener">github.com/ahmedieeeeee/azure-sentinel-detection-lab ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🤖</span><span class="lang">Python · RAG Security</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/secure-rag-chatbot" target="_blank" rel="noopener">Secure RAG Chatbot</a></h3>
+        <p><b>What it does:</b> RAG chatbot with prompt-injection scanning and PII redaction before indexing, citation-grounded answers, and refusal on out-of-corpus or injection queries.</p>
+        <p><b>What I learned:</b> RAG security starts at ingestion — poisoned documents and leaked PII must be stopped before they reach the index.</p>
+        <p><b>Real-world use:</b> enterprise GenAI assistants that must answer from company docs without leaking data.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/secure-rag-chatbot" target="_blank" rel="noopener">github.com/ahmedieeeeee/secure-rag-chatbot ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🔐</span><span class="lang">GitHub Actions · DevSecOps</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/devsecops-pipeline" target="_blank" rel="noopener">DevSecOps Pipeline</a></h3>
+        <p><b>What it does:</b> GitHub Actions pipeline with SAST, dependency and secret scanning, and container scans, plus a vulnerable-then-fixed app showing SQLi, hardcoded secrets, and unsafe deserialization remediated.</p>
+        <p><b>What I learned:</b> security gates only work if developers can fix findings fast — clear reports and fail-fast checks beat long audit lists.</p>
+        <p><b>Real-world use:</b> how software teams ship code safely in banks and tech companies.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/devsecops-pipeline" target="_blank" rel="noopener">github.com/ahmedieeeeee/devsecops-pipeline ↗</a></p>
+      </article>
+
     </div>
   </section>
 
