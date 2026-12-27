@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Ahmed Rizwan — MITS-AI | Cybersecurity & AI</title>
+<meta name="description" content="Syed Ahmed Rizwan — Master of Information Technology Security (AI in Security) at Ontario Tech, graduating Dec 2027. SIEM/SOC, cloud security, LLM security, ML for malware analysis. Eligible for a 4- or 8-month internship starting Summer 2027.">
+<style>
+:root{
+  --bg:#070b12; --bg2:#0b1220; --card:#0e1626; --card2:#111c31;
+  --text:#e6edf7; --muted:#9fb0c7; --green:#2ee66b; --cyan:#22d3ee;
+  --green-dim:#14532d; --border:#1e2c47; --radius:16px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--green);color:#04150a}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--green);color:#04150a;padding:.6rem 1rem;z-index:99;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+
+/* subtle grid + glow backdrop */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 400px at 15% -5%,rgba(46,230,107,.13),transparent 60%),
+    radial-gradient(700px 400px at 90% 0%,rgba(34,211,238,.11),transparent 60%),
+    linear-gradient(rgba(46,230,107,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(46,230,107,.035) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:700;color:var(--text);font-size:1rem}
+.logo .prompt{color:var(--green)}
+.logo .cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);vertical-align:text-bottom;margin-left:.15em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.navlinks{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--green);text-decoration:none}
+
+/* hero */
+.hero{padding:4.5rem 0 3.5rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.82rem;color:var(--green);
+  border:1px solid var(--green-dim);background:rgba(46,230,107,.07);padding:.35rem .8rem;border-radius:999px;margin-bottom:1.4rem}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.3rem);color:var(--cyan);margin:1.1rem 0 .4rem;min-height:1.7em}
+.tagline .typed::after{content:"▌";color:var(--green);animation:blink 1s steps(1) infinite}
+.hero p.lead{color:var(--muted);max-width:44rem;font-size:1.08rem;margin:.8rem 0 1.6rem}
+.hero p.lead strong{color:var(--text)}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:12px;font-weight:700;font-size:.98rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--green);color:#04150a;box-shadow:0 6px 24px rgba(46,230,107,.28)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.stat .num{font-family:var(--mono);font-size:1.55rem;font-weight:700;color:var(--green)}
+.stat .lbl{color:var(--muted);font-size:.86rem}
+
+/* terminal */
+.terminal{margin-top:2.4rem;background:#05090f;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.term-bar{display:flex;align-items:center;gap:.45rem;padding:.65rem 1rem;background:var(--bg2);border-bottom:1px solid var(--border)}
+.term-bar i{width:12px;height:12px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:.5rem}
+.term-body{font-family:var(--mono);font-size:.9rem;padding:1.1rem 1.25rem;overflow-x:auto;white-space:pre;line-height:1.75}
+.term-body .p{color:var(--green)} .term-body .c{color:var(--cyan)} .term-body .m{color:var(--muted)}
+
+/* sections */
+section{padding:3.6rem 0 1rem}
+.sec-head{font-family:var(--mono);color:var(--green);font-size:.9rem;margin-bottom:.4rem}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.01em;margin-bottom:1.4rem}
+h2 .hash{color:var(--cyan);font-family:var(--mono);font-weight:400}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem}
+.about p{color:var(--muted);margin-bottom:1rem;max-width:52rem}
+.about p strong{color:var(--text)}
+.about p:last-child{margin-bottom:0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;transition:border-color .2s,transform .2s}
+.skill-card:hover{border-color:var(--green);transform:translateY(-3px)}
+.skill-card .icon{font-size:1.6rem;margin-bottom:.5rem}
+.skill-card h3{font-size:1.05rem;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none}
+.chips li{font-family:var(--mono);font-size:.78rem;color:var(--cyan);border:1px solid var(--border);background:var(--bg2);padding:.28rem .6rem;border-radius:999px}
+.chips li:hover{border-color:var(--cyan)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.1rem}
+.proj{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
+.proj:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;margin-bottom:.6rem}
+.proj .icon{font-size:1.7rem}
+.proj .lang{font-family:var(--mono);font-size:.74rem;color:var(--green);border:1px solid var(--green-dim);padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
+.proj h3{font-size:1.12rem;margin-bottom:.55rem}
+.proj h3 a{color:var(--text)}
+.proj h3 a:hover{color:var(--green);text-decoration:none}
+.proj p{color:var(--muted);font-size:.94rem;margin-bottom:.7rem}
+.proj p b{color:var(--cyan);font-weight:600}
+.proj .links{margin-top:auto;padding-top:.6rem;font-family:var(--mono);font-size:.88rem}
+
+/* timeline */
+.timeline{position:relative;margin-left:.6rem;padding-left:2rem;border-left:2px solid var(--border)}
+.t-item{position:relative;padding-bottom:2rem}
+.t-item:last-child{padding-bottom:.4rem}
+.t-item::before{content:"";position:absolute;left:calc(-2rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.t-item .when{font-family:var(--mono);font-size:.82rem;color:var(--cyan)}
+.t-item h3{font-size:1.12rem;margin:.15rem 0 .1rem}
+.t-item .where{color:var(--muted);font-size:.94rem;margin-bottom:.45rem}
+.t-item p{color:var(--muted);font-size:.96rem;max-width:46rem}
+
+/* education + certs */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
+.edu h3,.cert h3{font-size:1.08rem;margin-bottom:.35rem}
+.edu .school{color:var(--cyan);font-weight:600}
+.edu p,.cert p{color:var(--muted);font-size:.95rem;margin-top:.45rem}
+.gpa{display:inline-block;font-family:var(--mono);color:var(--green);border:1px solid var(--green-dim);border-radius:999px;padding:.15rem .65rem;font-size:.8rem;margin-top:.6rem}
+.cert .icon{font-size:1.8rem;margin-bottom:.5rem}
+
+/* contact */
+.contact{text-align:center;padding:3rem 1.6rem;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:20px;margin-bottom:3.5rem}
+.contact h2{margin-bottom:.6rem}
+.contact p{color:var(--muted);max-width:36rem;margin:0 auto 1.6rem}
+footer{border-top:1px solid var(--border);padding:1.6rem 0 2.2rem;color:var(--muted);font-size:.88rem;text-align:center;font-family:var(--mono)}
+footer .heart{color:var(--green)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .badge .dot,.logo .cursor,.tagline .typed::after{animation:none}
+}
+@media (max-width:560px){
+  .hero{padding-top:3rem}
+  .navlinks{display:none}
+  .term-body{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top"><span class="prompt">ahmed@security</span>:~$<span class="cursor" aria-hidden="true"></span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <span class="badge"><span class="dot" aria-hidden="true"></span> Open to Summer 2027 internships · 4 or 8 months</span>
+    <h1>Hi, I'm <span class="grad">Syed Ahmed Rizwan</span> 👋</h1>
+    <p class="tagline" aria-label="I build security tools where AI meets defence."><span aria-hidden="true">&gt; </span><span class="typed" id="typed" aria-hidden="true"></span></p>
+    <p class="lead">
+      <strong>MITS-AI</strong> (Master of Information Technology Security – Artificial Intelligence in Security)
+      student at <strong>Ontario Tech University</strong>, graduating <strong>December 2027</strong>, based in
+      <strong>Oshawa, ON</strong>. I build at the intersection of <strong>security and AI</strong> — SIEM/SOC tooling,
+      cloud security auditing, LLM application security, and machine learning for malware analysis.
+      Authorised to work in Canada, no sponsorship needed.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">🚀 See my projects</a>
+      <a class="btn btn-ghost" href="https://github.com/ahmedieeeeee" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahmed-rizwan-75442927b" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="#" aria-label="Download resume (link coming soon)">⬇ Resume</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">3.50</div><div class="lbl">Cumulative GPA at Ontario Tech</div></div>
+      <div class="stat"><div class="num">6+</div><div class="lbl">Security projects on GitHub, with tests</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Countries worked in: Canada, UAE, Hungary + remote labs</div></div>
+      <div class="stat"><div class="num">Dec 2027</div><div class="lbl">Graduating — returning to studies after Summer 2027</div></div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>ahmed — zsh</span></div>
+      <div class="term-body"><span class="p">$</span> whoami
+<span class="c">syed-ahmed-rizwan</span> <span class="m"># MITS-AI @ Ontario Tech · Oshawa, ON</span>
+<span class="p">$</span> ./scan --skills
+<span class="m">[ok]</span> SIEM/SOC · cloud security · LLM guardrails · ML detection
+<span class="p">$</span> ./apply --term summer-2027 --length 4-or-8-months
+<span class="c">status: ready ✓</span> <span class="m"># authorised to work in Canada</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <p class="sec-head">// 01. about</p>
+    <h2><span class="hash">#</span> About me</h2>
+    <div class="card about">
+      <p>I'm a security-focused builder who likes understanding the system <strong>underneath</strong> the alert.
+      My path runs from IT support and network hardening in Ottawa, to junior cybersecurity analysis in Abu Dhabi,
+      secure data pipelines on HPC clusters in Hungary, and web development with secure authentication —
+      so I tend to build the detection <em>and</em> know how the thing being defended actually works.</p>
+      <p>At Ontario Tech's <strong>MITS-AI</strong> program I'm specialising in AI for security: coursework in
+      Secure Software Systems, Machine Learning, Cryptography &amp; Secure Communication, Attack and Defence,
+      CyberCrime, and Complex Networks. Outside class I ship hands-on projects — an LLM prompt-injection guardrail,
+      an Elastic SIEM with MITRE ATT&amp;CK detections, an AWS vulnerability auditor, and a malware classifier —
+      each with tests and honest READMEs about what it does and what I learned.</p>
+      <p><strong>What I'm looking for:</strong> a 4- or 8-month internship starting <strong>Summer 2027</strong>
+      (Ontario Tech has confirmed my eligibility) in cybersecurity, cloud/AI/software, or data — ideally where
+      security and AI meet. I return to my studies afterwards and graduate in December 2027.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <p class="sec-head">// 02. skills</p>
+    <h2><span class="hash">#</span> Skills</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <div class="icon" aria-hidden="true">🛡️</div>
+        <h3>SIEM &amp; SOC</h3>
+        <ul class="chips">
+          <li>Elastic Stack</li><li>Elasticsearch</li><li>Logstash</li><li>Kibana</li>
+          <li>Microsoft Sentinel</li><li>Defender XDR</li><li>Threat Detection</li>
+          <li>Incident Response</li><li>Log Analysis</li><li>MITRE ATT&amp;CK</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon" aria-hidden="true">☁️</div>
+        <h3>Cloud &amp; Infrastructure</h3>
+        <ul class="chips">
+          <li>AWS (IAM · S3 · CloudTrail)</li><li>Microsoft Azure</li><li>Google Cloud</li>
+          <li>Docker</li><li>Linux Server</li><li>Windows Server</li><li>CI/CD Guardrails</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon" aria-hidden="true">🔐</div>
+        <h3>Security</h3>
+        <ul class="chips">
+          <li>IAM</li><li>Zero Trust</li><li>Vulnerability Management</li><li>System Hardening</li>
+          <li>NIST CSF</li><li>PKI / TLS / SSL</li><li>Penetration Testing (lab)</li>
+          <li>Network Security</li><li>Firewalls</li><li>IDS/IPS</li><li>LLM Security</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="icon" aria-hidden="true">💻</div>
+        <h3>Programming &amp; Data</h3>
+        <ul class="chips">
+          <li>Python</li><li>Bash</li><li>SQL</li><li>JavaScript</li><li>R</li>
+          <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>FastAPI</li><li>scikit-learn</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <p class="sec-head">// 03. projects</p>
+    <h2><span class="hash">#</span> Featured projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🤖</span><span class="lang">Python · FastAPI</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/llm-guardrail" target="_blank" rel="noopener">LLM Prompt Injection Guardrail</a></h3>
+        <p><b>What it does:</b> a defence-in-depth proxy that detects and blocks prompt-injection attacks in LLM/RAG pipelines — base64/hex/unicode normalisation, signature rules, canary-token leak detection, mapped to OWASP LLM01 and MITRE ATLAS.</p>
+        <p><b>What I learned:</b> attackers hide instructions with encoding tricks, so normalisation must happen <em>before</em> detection; layered defence beats any single filter.</p>
+        <p><b>Real-world use:</b> protecting production LLM chatbots and RAG assistants from injection and data-exfiltration attacks.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/llm-guardrail" target="_blank" rel="noopener">github.com/ahmedieeeeee/llm-guardrail ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">📡</span><span class="lang">Elastic · Docker</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/siem-detection-lab" target="_blank" rel="noopener">SIEM Detection Lab</a></h3>
+        <p><b>What it does:</b> an end-to-end Elastic SIEM (Elasticsearch, Logstash, Kibana) with Windows/Active Directory attack detections mapped to MITRE ATT&amp;CK and dashboards monitoring Nginx and firewall logs in real time.</p>
+        <p><b>What I learned:</b> log-parsing quality decides detection quality; ATT&amp;CK mapping turns raw alerts into attacker behaviour a SOC can act on.</p>
+        <p><b>Real-world use:</b> the same detection-engineering workflow SOC teams use to catch brute force, scanning, and lateral movement.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/siem-detection-lab" target="_blank" rel="noopener">github.com/ahmedieeeeee/siem-detection-lab ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🦠</span><span class="lang">Python · ML</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/malware-classification-portfolio" target="_blank" rel="noopener">Malware Classification &amp; Analytics</a></h3>
+        <p><b>What it does:</b> a TF-IDF + SVM/XGBoost pipeline that classifies Windows malware families, with evaluated precision/recall/F1 and a Streamlit analytics dashboard.</p>
+        <p><b>What I learned:</b> TF-IDF features are strong for tokenised malware data, and precision/recall trade-offs matter more than raw accuracy in security.</p>
+        <p><b>Real-world use:</b> triaging suspicious files and prioritising analyst review in endpoint-security workflows.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/malware-classification-portfolio" target="_blank" rel="noopener">github.com/ahmedieeeeee/malware-classification-portfolio ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🚦</span><span class="lang">CI/CD · DevSecOps</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/cicd-secret-guardrails" target="_blank" rel="noopener">CI/CD Secret Guardrails</a></h3>
+        <p><b>What it does:</b> pipeline guardrails that catch leaked secrets and credentials in CI/CD before they ship, keeping keys out of repos and build logs.</p>
+        <p><b>What I learned:</b> the cheapest breach to prevent is the credential that never leaks; automated checks belong in the pipeline, not in a wiki page.</p>
+        <p><b>Real-world use:</b> preventing credential leaks in software delivery — a top cause of cloud compromises.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/cicd-secret-guardrails" target="_blank" rel="noopener">github.com/ahmedieeeeee/cicd-secret-guardrails ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">☁️</span><span class="lang">Python · boto3</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/aws-cloud-vulnerability-assessment" target="_blank" rel="noopener">AWS Cloud Vulnerability Assessment</a></h3>
+        <p><b>What it does:</b> a read-only auditor that flags public S3 buckets, excessive IAM permissions, unencrypted storage, and missing CloudTrail — with least-privilege remediation policies and Markdown/JSON reports.</p>
+        <p><b>What I learned:</b> most cloud breaches come from misconfiguration, not zero-days; least-privilege IAM and encryption-by-default prevent the common failures.</p>
+        <p><b>Real-world use:</b> cloud security posture checks DevSecOps teams run before production releases.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/aws-cloud-vulnerability-assessment" target="_blank" rel="noopener">github.com/ahmedieeeeee/aws-cloud-vulnerability-assessment ↗</a></p>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="icon" aria-hidden="true">🏰</span><span class="lang">AD · NIST CSF</span></div>
+        <h3><a href="https://github.com/ahmedieeeeee/ad-attack-defence-lab" target="_blank" rel="noopener">AD Attack &amp; Defence Lab</a></h3>
+        <p><b>What it does:</b> an isolated Active Directory lab with detection scripts for Kerberoasting, AS-REP roasting, pass-the-hash, password spraying, and DCSync, plus a NIST CSF hardening checklist.</p>
+        <p><b>What I learned:</b> identity is the modern perimeter; small log signals — ticket requests, replication events — reveal major attacks.</p>
+        <p><b>Real-world use:</b> hardening enterprise identity systems and detecting the attacks that target them.</p>
+        <p class="links"><a href="https://github.com/ahmedieeeeee/ad-attack-defence-lab" target="_blank" rel="noopener">github.com/ahmedieeeeee/ad-attack-defence-lab ↗</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <p class="sec-head">// 04. experience</p>
+    <h2><span class="hash">#</span> Experience</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <p class="when">Feb 2025 – Jan 2026</p>
+        <h3>IT Specialist</h3>
+        <p class="where">Alfalaq Computers · Ottawa, ON</p>
+        <p>Diagnosed hardware, OS, and application issues with patch management and access-control best practices.
+        Configured and hardened small-business LAN/WAN networks (TP-Link Omada, MikroTik RouterOS, Cisco Packet Tracer)
+        with firewall rules and segmentation, and deployed secured IP CCTV/DVR/NVR systems with encrypted remote access.</p>
+      </div>
+      <div class="t-item">
+        <p class="when">Sep 2024 – Jan 2025</p>
+        <h3>Junior Cybersecurity Analyst</h3>
+        <p class="where">Hawaii Fiber · Abu Dhabi, UAE</p>
+        <p>Analysed system logs and datasets with Python, R, and Power BI to detect anomalies and support incident
+        investigations. Automated secure workflows with shell scripting and Docker, hardened cloud/HPC configurations,
+        and ran vulnerability assessments supporting continuous security monitoring and compliance.</p>
+      </div>
+      <div class="t-item">
+        <p class="when">Sep 2023 – Aug 2024</p>
+        <h3>Computational Biologist (Secure Data Pipelines)</h3>
+        <p class="where">Metagenomics · Debrecen, Hungary</p>
+        <p>Built automated, containerised data pipelines (Docker, shell scripting) to securely process large-scale
+        datasets on HPC clusters, and applied statistical modelling and machine learning for anomaly detection
+        across large biological datasets.</p>
+      </div>
+      <div class="t-item">
+        <p class="when">Aug 2022 – Aug 2023</p>
+        <h3>Web Developer</h3>
+        <p class="where">Limelight · Debrecen, Hungary</p>
+        <p>Implemented authentication, access control, and data-protection best practices (JWT, bcrypt) across
+        responsive web dashboards, and integrated AI/ML forecasting models into production with Node.js and
+        Express.js under secure-coding standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <p class="sec-head">// 05. education</p>
+    <h2><span class="hash">#</span> Education</h2>
+    <div class="two">
+      <div class="card edu">
+        <h3>🎓 MITS-AI — Master of Information Technology Security, AI in Security</h3>
+        <p class="school">Ontario Tech University · graduating December 2027</p>
+        <p>Coursework: Secure Software Systems (A−), Machine Learning, Cryptography &amp; Secure Communication,
+        Attack and Defence, CyberCrime (A+), Complex Networks. Eligible for a 4- or 8-month industry internship
+        starting Winter or Summer 2027.</p>
+        <span class="gpa">Cumulative GPA 3.50</span>
+      </div>
+      <div class="card edu">
+        <h3>🎓 BSc Business Informatics Engineering</h3>
+        <p class="school">University of Debrecen · Hungary</p>
+        <p>Foundation in computer science, software development, data analytics, and IT management —
+        the engineering base under everything above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="reveal">
+    <p class="sec-head">// 06. certifications</p>
+    <h2><span class="hash">#</span> Certifications</h2>
+    <div class="two">
+      <div class="card cert">
+        <div class="icon" aria-hidden="true">🏅</div>
+        <h3>Microsoft SC-900</h3>
+        <p>Security, Compliance, and Identity Fundamentals — Zero Trust, IAM, Microsoft Sentinel SIEM,
+        Defender XDR, and Microsoft Purview compliance.</p>
+      </div>
+      <div class="card cert">
+        <div class="icon" aria-hidden="true">🏅</div>
+        <h3>IBM &amp; ISC2 Cybersecurity Specialist</h3>
+        <p>Cloud security, IAM, SIEM, threat detection, and incident response — the SOC analyst toolkit,
+        certified.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <p class="sec-head">// 07. contact</p>
+      <h2>Let's build something secure 🔐</h2>
+      <p>I'm looking for a <strong>4- or 8-month internship starting Summer 2027</strong> in cybersecurity,
+      cloud/AI/software, or data. Based in Oshawa, ON — authorised to work in Canada, no sponsorship needed.
+      The fastest way to reach me is email.</p>
+      <div class="cta" style="justify-content:center;margin-bottom:0">
+        <a class="btn btn-primary" href="mailto:syedahmedrizwan3@gmail.com">✉️ syedahmedrizwan3@gmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/ahmedieeeeee" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahmed-rizwan-75442927b" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#" aria-label="Download resume (link coming soon)">⬇ Resume</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>$ echo "Built with <span class="heart">♥</span> and too much coffee" · © 2026 Syed Ahmed Rizwan · Oshawa, ON</p>
+    <p style="margin-top:.4rem">All projects are lab/learning builds with synthetic or demo data where noted — each README states its scope honestly.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* typing effect */
+  var lines = [
+    "I build security tools where AI meets defence.",
+    "SIEM detections, cloud audits, LLM guardrails.",
+    "Turning logs into alerts, and alerts into answers.",
+    "Summer 2027 intern — ready when you are."
+  ];
+  var el = document.getElementById("typed");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (el && reduce) { el.textContent = lines[0]; }
+  else if (el) {
+    var li = 0, ci = 0, deleting = false;
+    (function tick(){
+      var line = lines[li];
+      el.textContent = line.slice(0, ci);
+      var delay = deleting ? 28 : 55;
+      if (!deleting && ci === line.length) { delay = 1900; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 350; }
+      ci += deleting ? -1 : 1;
+      setTimeout(tick, delay);
+    })();
+  }
+  /* reveal on scroll */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.08});
+    items.forEach(function(i){ io.observe(i); });
+  } else {
+    items.forEach(function(i){ i.classList.add("in"); });
+  }
+  /* console easter egg for curious recruiters */
+  console.log("%c👋 Hi, curious recruiter/dev!", "color:#2ee66b;font-size:16px;font-weight:bold");
+  console.log("You found the console. Ahmed approves. → github.com/ahmedieeeeee");
+})();
+</script>
+</body>
+</html>
